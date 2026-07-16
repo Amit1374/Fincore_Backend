@@ -1,0 +1,58 @@
+package edu.infosys.finCoreBankApplication.dao;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
+import edu.infosys.finCoreBankApplication.bean.Customer;
+
+@Repository
+@Service
+ 
+public class CustomerDaoImpl implements CustomerDao {
+	
+	@Autowired
+	private CustomerRepository repository;
+
+	@Override
+	public void addCustomer(Customer customer) {
+		// TODO Auto-generated method stub
+		repository.save(customer);
+		
+	}
+
+	@Override
+	public Customer getCustomerById(Long customerId) {
+		// TODO Auto-generated method stub
+		return repository.findById(customerId).get();
+		 
+	}
+
+	@Override
+	public List<Customer> getCustomers() {
+		// TODO Auto-generated method stub
+		return repository.findAll();
+	}
+
+	@Override
+	public void deleteCustomerById(Long customerId) {
+		// TODO Auto-generated method stub
+
+		repository.deleteById(customerId);
+	}
+
+	@Override
+	public Long getMaxCustomerId() {
+		// TODO Auto-generated method stub
+		return repository.getMaxCustomerId();
+	}
+
+	@Override
+	public List<Customer> getCustomerByStatus(String status) {
+		// TODO Auto-generated method stub
+		return repository.getCustomerByStatus(status);
+	}
+
+}
