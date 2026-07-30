@@ -35,51 +35,68 @@ public class CustomerController {
 	@Autowired
 	private CustomerService service;
 	
-
-	@PostMapping("/cutomer")
-	public void addCustomer( @RequestBody Customer customer) {
-		// TODO Auto-generated method stub
-		Customer newCustomer=service.setCustomerDetails(customer);
-		customerDao.addCustomer(newCustomer);
-		
-	}
-
-	@GetMapping("/customer/cutomerId")
-	public Customer getCustomerById( @PathVariable Long customerId) {
-		// TODO Auto-generated method stub
-		return customerDao.getCustomerById(customerId);
-		 
-	}
-
-	@GetMapping("/customer")
-	public List<Customer> getCustomers() {
-		// TODO Auto-generated method stub
-		return customerDao.getCustomers();
-	}
-
-	@DeleteMapping("/customer/{customerid}")
-	public void deleteCustomerById(Long customerId) {
-		// TODO Auto-generated method stub
-
-		customerDao.deleteCustomerById(customerId);	
 	
-	}
+    @PostMapping("/customer")
+    public void addCustomer(@RequestBody Customer customer) {
 
-	@PutMapping("/customer")
-	public void updateCustomer(@RequestBody Customer customer) {
-		customerDao.addCustomer(customer);
-	}
+        customer.setCustomerId(service.generateCustomerId());
+        customer = service.setCustomerDetails(customer);
+
+        service.addCustomer(customer);
+    }
+
+    @PutMapping("/customer")
+    public void updateCustomer(@RequestBody Customer customer) {
+        service.addCustomer(customer);
+    }
+
+    @GetMapping("/customer/{customerId}")
+    public Customer getCustomerById(@PathVariable Long customerId) {
+        return service.getCustomerById(customerId);
+    }
+
+    @GetMapping("/customers")
+    public List<Customer> getCustomers() {
+        return service.getCustomers();
+    }
+
+    @DeleteMapping("/customer/{customerId}")
+    public void deleteCustomerById(@PathVariable Long customerId) {
+        service.deleteCustomerById(customerId);
+    }
+
+    @GetMapping("/customers/status/{status}")
+    public List<Customer> getCustomerByStatus(@PathVariable String status) {
+        return service.getCustomerByStatus(status);
+    }
+
+    @GetMapping("/cust-id")
+    public Long generateCustomerId() {
+        return service.generateCustomerId();
+    }
+
+    @GetMapping("/cust-chk")
+    public Integer checkCustomer() {
+
+        int flag = -1;
+
+        if (service.checkCustomer())
+            flag = 1;
+        else
+            flag = 0;
+
+        return flag;
+    }
+
+    @GetMapping("/cust-user")
+    public Customer getCustomerByUsername() {
+        return service.getCustomerByUsername();
+    }
+
+    @GetMapping("/cust-ids")
+    public List<Long> getAllCustomerIds() {
+        return service.getAllCustomerIds();
+    }
 	
-	
-	@GetMapping("/cust-info")
-	public Long generateCustomerId() {
-		return service.generateCustomerId();
-	}
-	
-	@GetMapping("/cust-info/{status}")
-	public List<Customer> getCustomerByStatus(@PathVariable String status) {
-		// TODO Auto-generated method stub
-		return customerDao.getCustomerByStatus(status);
-	}
  
 }

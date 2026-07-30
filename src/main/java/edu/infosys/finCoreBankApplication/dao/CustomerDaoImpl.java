@@ -17,42 +17,43 @@ public class CustomerDaoImpl implements CustomerDao {
 	private CustomerRepository repository;
 
 	@Override
-	public void addCustomer(Customer customer) {
-		// TODO Auto-generated method stub
-		repository.save(customer);
-		
-	}
+    public void addCustomer(Customer customer) {
+        repository.save(customer);
+    }
 
-	@Override
-	public Customer getCustomerById(Long customerId) {
-		// TODO Auto-generated method stub
-		return repository.findById(customerId).get();
-		 
-	}
+    @Override
+    public Customer getCustomerById(Long customerId) {
+        return repository.findById(customerId).orElse(null);
+    }
 
-	@Override
-	public List<Customer> getCustomers() {
-		// TODO Auto-generated method stub
-		return repository.findAll();
-	}
+    @Override
+    public List<Customer> getCustomers() {
+        return repository.findAll();
+    }
 
-	@Override
-	public void deleteCustomerById(Long customerId) {
-		// TODO Auto-generated method stub
+    @Override
+    public void deleteCustomerById(Long customerId) {
+        repository.deleteById(customerId);
+    }
 
-		repository.deleteById(customerId);
-	}
+    @Override
+    public Long getMaxCustomerId() {
+        return repository.getMaxCustomerId();
+    }
 
-	@Override
-	public Long getMaxCustomerId() {
-		// TODO Auto-generated method stub
-		return repository.getMaxCustomerId();
-	}
+    @Override
+    public List<Customer> getCustomerByStatus(String status) {
+        return repository.getCustomerByStatus(status);
+    }
 
-	@Override
-	public List<Customer> getCustomerByStatus(String status) {
-		// TODO Auto-generated method stub
-		return repository.getCustomerByStatus(status);
-	}
+    @Override
+    public Customer getCustomerByUsername(String username) {
+        return repository.getCustomerByUsername(username);
+    }
+
+    @Override
+    public List<Long> getAllCustomerIds() {
+        return repository.getAllCustomerIds();
+    }
 
 }

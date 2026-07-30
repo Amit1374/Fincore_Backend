@@ -9,12 +9,12 @@ import edu.infosys.finCoreBankApplication.bean.Account;
 
 public interface AccountRepository extends JpaRepository <Account ,Long > {
 
-	  @Query("SELECT MAX(accountNumber) FROM Account")
+	  @Query("SELECT MAX(a.accountNumber) FROM Account a")
 	    public Long getMaxAccountNumber();
 
 	    @Query("SELECT a FROM Account a WHERE a.customerId = ?1")
 	    public List<Account> getAccountsByCustomerId(Long customerId);
-	    
-	    @Query("Select balance from Account where accountNumber=?1 ")
-		public Double getBalanceByAccountNumber(Long accountNumber);
+
+	    @Query("SELECT a.balance FROM Account a WHERE a.accountNumber = ?1")
+	    public Double getBalanceByAccountNumber(Long accountNumber);
 }

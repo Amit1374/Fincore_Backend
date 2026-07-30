@@ -7,13 +7,19 @@ import edu.infosys.finCoreBankApplication.bean.Transaction;
 public interface TransactionDao {
 
 	public Long getMaxTransactionId();
-    public List<Transaction> getTransactionIdByCustomer(Long customerId);
-	 public List<Transaction> getTransactionIdByAccount(Long accountNumber);
-	 public List<Transaction> getTransactionIdByType(String type);
-	 public void addTransaction(Transaction transaction);
-	 public List<Transaction> getAllTransactions();
-	 public Transaction getTransactionById(String transactionId);
-	 public void deleteTranscationById(String transactionId);
 
+    public List<Transaction> getTransactionByCustomer(Long customerId);
+
+    public List<Transaction> getTransactionByAccount(Long accountNumber);
+
+    public List<Transaction> getTransactionByType(String type);
+
+    public void addTransaction(Transaction transaction);
+
+    public List<Transaction> getAllTransactions();
+
+    public Transaction getTransactionById(String transactionId);
+
+    public void deleteTranscationById(String transactionId);
 
 }

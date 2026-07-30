@@ -40,54 +40,60 @@ public class LoginController {
 	
 	
 	@PostMapping("/login")
-	public void registerNewUser(@RequestBody BankUser user) {
-		PasswordEncoder bCrypt=econfig.passwordEcoding();
-		String encodedPassword=bCrypt.encode(user.getPassword());
-		user.setPassword(encodedPassword);
-		service.saveUser(user);
-	}
- 
-@GetMapping("/login/{userId}/{password}")
-public String validateUser(@PathVariable String userId,@PathVariable String password) {
-		String role="false";
-		try {
-			 Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(userId, password));
-		 	    role=service.getRole();
-		 	     SecurityContextHolder.getContext().setAuthentication(authentication);
-			}catch(Exception ex) {}
-		return role;
-	}
- 
-@GetMapping("/login")
-public BankUser getUserDetails() {
-	return service.getUser();
-}
+    public void registerNewUser(@RequestBody BankUser user) {
+        PasswordEncoder bCrypt = econfig.passwordEcoding();
+        String encodedPassword = bCrypt.encode(user.getPassword());
+        user.setPassword(encodedPassword);
+        service.saveUser(user);
+    }
 
-@GetMapping("/role")
-public String getRole() {
-	return service.getRole();
-}
-  
- @GetMapping("/user")
- public String getUserId() {
-	 return service.getUserId();
- }
+    @GetMapping("/login/{userId}/{password}")
+    public String validateUser(@PathVariable String userId, @PathVariable String password) {
+        String role = "false";
+        try {
+            Authentication authentication =
+                    authenticationManager.authenticate(
+                            new UsernamePasswordAuthenticationToken(userId, password));
 
-@PostMapping("/logout")
- public ResponseEntity<String> logout(HttpServletRequest request,HttpServletResponse response) {
-        // Clear Spring Security Context
+            role = service.getRole();
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        } catch (Exception ex) {
+        }
+        return role;
+    }
+
+    @GetMapping("/login")
+    public BankUser getUserDetails() {
+        return service.getUser();
+    }
+
+    @GetMapping("/role")
+    public String getRole() {
+        return service.getRole();
+    }
+
+    @GetMapping("/user")
+    public String getUserId() {
+        return service.getUserId();
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(HttpServletRequest request,
+                                         HttpServletResponse response) {
+
         SecurityContextHolder.clearContext();
-        // Invalidate session
+
         HttpSession session = request.getSession(false);
         if (session != null) {
             session.invalidate();
         }
-        // Delete cookie
+
         Cookie cookie = new Cookie("JSESSIONID", null);
         cookie.setPath("/");
         cookie.setMaxAge(0);
         response.addCookie(cookie);
+
         return ResponseEntity.ok("Logout successful");
     }
-
 }

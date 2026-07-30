@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import edu.infosys.finCoreBankApplication.bean.Account;
 
 @Repository
-@Service
 public class AccountDaoImpl implements AccountDao {
 
     @Autowired
@@ -22,7 +21,7 @@ public class AccountDaoImpl implements AccountDao {
 
     @Override
     public Account getAccountByNumber(Long accountNumber) {
-        return repository.findById(accountNumber).get();
+        return repository.findById(accountNumber).orElse(null);
     }
 
     @Override
@@ -36,13 +35,13 @@ public class AccountDaoImpl implements AccountDao {
     }
 
     @Override
-    public List<Account> getAccountsByCustomerId(Long customerId) {
-        return repository.getAccountsByCustomerId(customerId);
+    public Long getMaxAccountNumber() {
+        return repository.getMaxAccountNumber();
     }
 
     @Override
-    public Long GetMaxAccountNumber() {
-        return repository.getMaxAccountNumber();
+    public List<Account> getAccountsByCustomerId(Long customerId) {
+        return repository.getAccountsByCustomerId(customerId);
     }
 
     @Override

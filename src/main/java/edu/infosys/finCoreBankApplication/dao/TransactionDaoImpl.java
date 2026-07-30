@@ -4,14 +4,17 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import edu.infosys.finCoreBankApplication.bean.Transaction;
+import edu.infosys.finCoreBankApplication.service.TransactionService;
 
 @Repository
 public class TransactionDaoImpl implements TransactionDao {
 
     @Autowired
     private TransactionRepository repository;
+    
 
     @Override
     public Long getMaxTransactionId() {
@@ -19,17 +22,17 @@ public class TransactionDaoImpl implements TransactionDao {
     }
 
     @Override
-    public List<Transaction> getTransactionIdByCustomer(Long customerId) {
+    public List<Transaction> getTransactionByCustomer(Long customerId) {
         return repository.getTransactionIdByCustomer(customerId);
     }
 
     @Override
-    public List<Transaction> getTransactionIdByAccount(Long accountNumber) {
+    public List<Transaction> getTransactionByAccount(Long accountNumber) {
         return repository.getTransactionIdByAccount(accountNumber);
     }
 
     @Override
-    public List<Transaction> getTransactionIdByType(String type) {
+    public List<Transaction> getTransactionByType(String type) {
         return repository.getTransactionIdByType(type);
     }
 

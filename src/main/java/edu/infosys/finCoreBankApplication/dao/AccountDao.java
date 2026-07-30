@@ -6,19 +6,18 @@ import edu.infosys.finCoreBankApplication.bean.Account;
 
 public interface AccountDao {
 	
-	    public void addAccount(Account account);
+	public void addAccount(Account account);
 
-	    public Account getAccountByNumber(Long accountNumber);
+    public Account getAccountByNumber(Long accountNumber);
 
-	    public List<Account> getAccounts();
+    public List<Account> getAccounts();
 
-	    public void deleteAccountByNumber(Long accountNumber);
-	    
-	    public Long GetMaxAccountNumber();
+    public void deleteAccountByNumber(Long accountNumber);
 
-	    public List<Account> getAccountsByCustomerId(Long customerId);
-	
-		public Double getBalanceByAccountNumber(Long accountNumber);
-	 
+    public Long getMaxAccountNumber();
+
+    public List<Account> getAccountsByCustomerId(Long customerId);
+
+    public Double getBalanceByAccountNumber(Long accountNumber);
 
 }

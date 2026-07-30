@@ -16,29 +16,34 @@ public class BankUserService implements UserDetailsService{
     private String role;
     private BankUser user;
     private String userId;
- 
+
     public String getRole() {
-    	    return role;
+        return role;
     }
+
     public BankUser getUser() {
-	    return user;
+        return user;
     }
- 
+
     public String getUserId() {
-	    return userId;
+        return userId;
     }
- 
-    // To save a new user in database
+
+    // Save a new user in database
     public void saveUser(BankUser user) {
-	    repository.save(user);
+        repository.save(user);
     }
- 
+
     // Validate an existing user
-	@Override
+    @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-     	this.user=repository.findById(username).get();
-     	this.userId=user.getUsername();
-	    this.role=user.getRole();
-	    return this.user;
+
+        this.user = repository.findById(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        this.userId = user.getUsername();
+        this.role = user.getRole();
+
+        return this.user;
     }
 }
