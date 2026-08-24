@@ -7,50 +7,56 @@ import jakarta.persistence.Id;
 public class Loan {
 
     @Id
-    private Long loanId;
+    private String loanId;
 
-    private Long customerId;
+    private String loanName;
+
     private Double loanAmount;
-    private String loanType;
-    private Integer tenureMonths;
+
+    private Integer totalTenure;
+
     private Double interestRate;
-    private String loanDate;
-    private String status; // "PENDING", "APPROVED", "REJECTED"
-    private Long linkedAccountNumber;
-    private String remarks;
+
+    private Double emiPayable;
+
+    private Double totalInterestPayable;
 
     public Loan() {
+        super();
     }
 
-    public Loan(Long loanId, Long customerId, Double loanAmount, String loanType,
-                Integer tenureMonths, Double interestRate, String loanDate,
-                String status, Long linkedAccountNumber, String remarks) {
+    public Loan(String loanId,
+                String loanName,
+                Double loanAmount,
+                Integer totalTenure,
+                Double interestRate,
+                Double emiPayable,
+                Double totalInterestPayable) {
+
+        super();
         this.loanId = loanId;
-        this.customerId = customerId;
+        this.loanName = loanName;
         this.loanAmount = loanAmount;
-        this.loanType = loanType;
-        this.tenureMonths = tenureMonths;
+        this.totalTenure = totalTenure;
         this.interestRate = interestRate;
-        this.loanDate = loanDate;
-        this.status = status;
-        this.linkedAccountNumber = linkedAccountNumber;
-        this.remarks = remarks;
+        this.emiPayable = emiPayable;
+        this.totalInterestPayable = totalInterestPayable;
     }
 
-    public Long getLoanId() {
+    public String getLoanId() {
         return loanId;
     }
 
-    public void setLoanId(Long loanId) {
+    public void setLoanId(String loanId) {
         this.loanId = loanId;
     }
 
-    public Long getCustomerId() {
-        return customerId;
+    public String getLoanName() {
+        return loanName;
     }
 
-    public void setCustomerId(Long customerId) {
-        this.customerId = customerId;
+    public void setLoanName(String loanName) {
+        this.loanName = loanName;
     }
 
     public Double getLoanAmount() {
@@ -61,20 +67,12 @@ public class Loan {
         this.loanAmount = loanAmount;
     }
 
-    public String getLoanType() {
-        return loanType;
+    public Integer getTotalTenure() {
+        return totalTenure;
     }
 
-    public void setLoanType(String loanType) {
-        this.loanType = loanType;
-    }
-
-    public Integer getTenureMonths() {
-        return tenureMonths;
-    }
-
-    public void setTenureMonths(Integer tenureMonths) {
-        this.tenureMonths = tenureMonths;
+    public void setTotalTenure(Integer totalTenure) {
+        this.totalTenure = totalTenure;
     }
 
     public Double getInterestRate() {
@@ -85,35 +83,19 @@ public class Loan {
         this.interestRate = interestRate;
     }
 
-    public String getLoanDate() {
-        return loanDate;
+    public Double getEmiPayable() {
+        return emiPayable;
     }
 
-    public void setLoanDate(String loanDate) {
-        this.loanDate = loanDate;
+    public void setEmiPayable(Double emiPayable) {
+        this.emiPayable = emiPayable;
     }
 
-    public String getStatus() {
-        return status;
+    public Double getTotalInterestPayable() {
+        return totalInterestPayable;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public Long getLinkedAccountNumber() {
-        return linkedAccountNumber;
-    }
-
-    public void setLinkedAccountNumber(Long linkedAccountNumber) {
-        this.linkedAccountNumber = linkedAccountNumber;
-    }
-
-    public String getRemarks() {
-        return remarks;
-    }
-
-    public void setRemarks(String remarks) {
-        this.remarks = remarks;
+    public void setTotalInterestPayable(Double totalInterestPayable) {
+        this.totalInterestPayable = totalInterestPayable;
     }
 }

@@ -19,50 +19,12 @@ public class AccountService {
     @Autowired
     private AccountDao accountDao;
     @Autowired 
-    private  CustomerDao customerDao;
+    private CustomerDao customerDao;
     
     @Autowired
     private BankUserService service;
 
-//    public Long generateAccountNumber() {
-//
-//        Long value = accountDao.getMaxAccountNumber();
-//
-//        if (value == null)
-//            value = 2000001L;
-//        else
-//            value = value + 1;
-//
-//        return value;
-//    }
-//    
-//    
-//    public List<Account> getAccountsByCustomerId(){
-//		String userId=service.getUserId();
-//		Customer customer=customerDao.getCustomerByUsername(userId);
-//		return accountDao.getAccountsByCustomerId(customer.getCustomerId());
-//	}
-//	
-// 
-//
-//    public Account setAccountDetails(Account account) {
-//
-//        account.setAccountNumber(generateAccountNumber());
-//        account.setBalance(0.0);
-//        account.setStatus("ACTIVE");
-//
-//        return account;
-//    }
-//    
-//    public List<Long> getAccountIdsByCustomerId(){
-// 	   List<Account> accountList=getAccountsByCustomerId();
-// 	   List<Long> numberList=new ArrayList<Long>();
-// 	   for(Account account:accountList) {
-// 		   numberList.add(account.getAccountNumber());
-// 	   }
-// 	   return numberList;
-// 	}
-    
+
     public Long generateAccountNumber() {
 
         Long value = accountDao.getMaxAccountNumber();
@@ -104,6 +66,29 @@ public class AccountService {
 
         return numberList;
     }
+    
+   public List<Account> getAccountsByCustomerIdAndType(String type){
+		 List<Account> accountList=getAccountsByCustomerId();
+		 List<Account> typeList=new ArrayList<Account>();
+		  for(Account account:accountList) {
+			   if(account.getAccountType().equalsIgnoreCase(type)){
+			    typeList.add(account);
+			   }
+		   }
+		   return typeList;
+	}
+    
+   public List<Long> getAccountIdsByCustomerIdAndType(String type){
+		   List<Account> accountList=getAccountsByCustomerId();
+		   List<Long> numberList=new ArrayList<Long>();
+		   for(Account account:accountList) {
+			   if(account.getAccountType().equalsIgnoreCase(type)){
+			   numberList.add(account.getAccountNumber());
+			   }
+		   }
+		   return numberList;
+	}
+
 
     
 }

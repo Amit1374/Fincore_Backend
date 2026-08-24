@@ -2,64 +2,65 @@ package edu.infosys.finCoreBankApplication.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import edu.infosys.finCoreBankApplication.bean.Loan;
 import edu.infosys.finCoreBankApplication.service.LoanService;
 
 @RestController
-@RequestMapping("/fincore")
 @CrossOrigin(origins = "http://localhost:3737", allowCredentials = "true")
 public class LoanController {
 
-    @Autowired
-    private LoanService service;
+    private final LoanService loanService;
 
-    @PostMapping("/loan/apply")
-    public void applyLoan(@RequestBody Loan loan) {
-        service.applyLoan(loan);
+    public LoanController(LoanService loanService) {
+        this.loanService = loanService;
     }
 
-    @GetMapping("/loan-id")
-    public Long generateLoanId() {
-        return service.generateLoanId();
+    // Admin APIs
+    @PostMapping("/api/admin/loans")
+    public ResponseEntity<Loan> addLoan(@RequestBody Loan requestDto) {
+        Loan created = loanService.addLoan(requestDto);
+        return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 
-    @GetMapping("/loans/customer")
-    public List<Loan> getLoansByCustomerId() {
-        return service.getLoansByCustomerId();
+    @GetMapping("/api/admin/loans")
+    public ResponseEntity<List<Loan>> getAllLoansAdmin() {
+        return ResponseEntity.ok(loanService.getAllLoans());
     }
 
-    @GetMapping("/loans/customer/{customerId}")
-    public List<Loan> getLoansByCustomerId(@PathVariable Long customerId) {
-        return service.getLoansByCustomerId(customerId);
+    @DeleteMapping("/api/admin/loans/{id}")
+    public ResponseEntity<Void> deleteLoan(@PathVariable("id") String id) {
+        loanService.deleteLoan(id);
+        return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/loans/pending")
-    public List<Loan> getPendingLoans() {
-        return service.getPendingLoans();
+    // Customer APIs
+    @GetMapping("/api/customer/loans")
+    public ResponseEntity<List<Loan>> getAvailableLoansCustomer() {
+        return ResponseEntity.ok(loanService.getAllLoans());
     }
 
-    @GetMapping("/loans")
-    public List<Loan> getAllLoans() {
-        return service.getAllLoans();
+    @GetMapping("/api/customer/loans/{id}")
+    public ResponseEntity<Loan> getLoanByIdCustomer(@PathVariable("id") String id) {
+        Loan loan = loanService.getLoanById(id);
+        if (loan != null) {
+            return ResponseEntity.ok(loan);
+        }
+        return ResponseEntity.notFound().build();
     }
 
-    @GetMapping("/loan/{loanId}")
-    public Loan getLoanById(@PathVariable Long loanId) {
-        return service.getLoanById(loanId);
+    // Legacy support for any existing fincore calls
+    @GetMapping("/fincore/loans")
+    public List<Loan> getAllLoansLegacy() {
+        return loanService.getAllLoans();
     }
-
-    @PutMapping("/loan/approve/{loanId}")
-    public Integer approveLoan(@PathVariable Long loanId) {
-        return service.approveLoan(loanId);
-    }
-
-    @PutMapping("/loan/reject/{loanId}")
-    public Integer rejectLoan(@PathVariable Long loanId,
-                              @RequestParam(required = false, defaultValue = "Application did not meet criteria") String remarks) {
-        return service.rejectLoan(loanId, remarks);
-    }
-
 }

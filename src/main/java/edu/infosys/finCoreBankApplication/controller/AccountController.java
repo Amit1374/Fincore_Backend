@@ -115,6 +115,19 @@ public class AccountController {
         return service.getAccountIdsByCustomerId();
 
     }
- 
+    
+   @GetMapping("/id-list/{accountType}")
+	public List<Long> getAccountIdsByCustomerIdAndType(@PathVariable String accountType){
+		return service.getAccountIdsByCustomerIdAndType(accountType);
+	}
+
+   @GetMapping("/accounts/{accountType}")
+	public List<Account> getAccountsByType(@PathVariable String accountType){
+		return accountDao.getAccountsByType(accountType);
+	}
+	@GetMapping("/account-info/{accountType}")
+	public List<Account> getAccountsByCustomerIdAndType(@PathVariable String accountType){
+		return service.getAccountsByCustomerIdAndType(accountType);
+	}
 }
  

@@ -19,5 +19,6 @@ public interface AccountDao {
     public List<Account> getAccountsByCustomerId(Long customerId);
 
     public Double getBalanceByAccountNumber(Long accountNumber);
-
+    
+    public List<Account> getAccountsByType(String accountType);
 }

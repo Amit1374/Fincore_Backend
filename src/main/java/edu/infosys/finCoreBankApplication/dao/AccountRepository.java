@@ -17,4 +17,8 @@ public interface AccountRepository extends JpaRepository <Account ,Long > {
 
 	    @Query("SELECT a.balance FROM Account a WHERE a.accountNumber = ?1")
 	    public Double getBalanceByAccountNumber(Long accountNumber);
+	    
+	    @Query("Select a from Account a where accountType=?1 ")
+		public List<Account> getAccountsByType(String accountType);
+	 
 }

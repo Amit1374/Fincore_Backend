@@ -95,6 +95,7 @@ public class SystemConfig {
                 .requestMatchers("/fincore/login/**").permitAll()
                 .requestMatchers("/fincore/logout").permitAll()
                 .requestMatchers("/fincore/**").permitAll()
+                .requestMatchers("/api/**").permitAll()
                 .anyRequest().authenticated()
             )
             .logout(logout -> logout

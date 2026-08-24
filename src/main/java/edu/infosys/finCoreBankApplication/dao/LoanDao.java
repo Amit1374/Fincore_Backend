@@ -8,16 +8,14 @@ public interface LoanDao {
 
     public void addLoan(Loan loan);
 
-    public Loan getLoanById(Long loanId);
+    public Loan getLoanById(String loanId);
 
-    public List<Loan> getAllLoans();
+    public List<Loan> getLoanChart();
 
-    public List<Loan> getLoansByCustomerId(Long customerId);
-
-    public List<Loan> getLoansByStatus(String status);
+    public void deleteLoanById(String loanId);
 
     public Long getMaxLoanId();
 
-    public void deleteLoanById(Long loanId);
+    public List<String> getLoanIdList();
 
 }
